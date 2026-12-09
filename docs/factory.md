@@ -22,9 +22,10 @@ node scripts/factory/test-validity.mjs --base origin/main
 | Fails: source changed but no unit test (`--require` only) | Add a test, or label the pull request `no-regression-test` and say why. |
 
 `.github/workflows/fix-checks.yml` runs it, with `--require`, on pull
-requests whose title starts with `fix`. Backend and frontend Vitest files and
+requests whose title starts with `fix`. Backend and frontend Vitest files,
+the `packages/ui` and `packages/client` tests the frontend's Vitest runs, and
 the `node --test` files under `scripts/` are checked; Playwright specs are
-listed as not checked.
+listed as not checked. Deleting a source file counts as changing source.
 
 A test that fails on the base only because it imports a file the change adds
 counts as failing. The run prints the end of each failure so a reviewer can
@@ -50,7 +51,9 @@ reporting code is a fix: name what it stops, for example `fix(chat): …`.
 
 `scripts/e2e-local-stack.sh` points the Sentry DSNs in `backend/.env` and
 `frontend/.env.local` at the local sink (`node scripts/sentry-sink.mjs`,
-port 9999) unless the file already names a destination. A failure provoked on
+port 9999) unless the file already names a destination. The web app reads
+`SENTRY_DSN` before `NEXT_PUBLIC_SENTRY_DSN`, so its two keys are filled only
+when both are empty. A failure provoked on
 purpose while reproducing a bug then never lands in a real project, and the
 sink shows the event to compare with the one being reproduced.
 
