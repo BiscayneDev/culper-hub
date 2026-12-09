@@ -67,17 +67,17 @@
 
 :root {
     --radius: 0.625rem;
-    --app-background: #f9fafb;
-    --app-surface: #fdfdfe;
-    --app-surface-hover: #f9fafb;
-    --app-surface-active: #eff0f3;
-    --app-floating: #fefefe;
-    --table-grid-border: #e5e7eb;
-    --background: oklch(0.985 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
+    --app-background: #f7f4ee;
+    --app-surface: #fdfbf7;
+    --app-surface-hover: #efe9df;
+    --app-surface-active: #e7dfd2;
+    --app-floating: #fdfbf7;
+    --table-grid-border: rgba(31, 27, 22, 0.12);
+    --background: #f7f4ee;
+    --foreground: #1f1b16;
+    --card: #fdfbf7;
+    --card-foreground: #1f1b16;
+    --popover: #fdfbf7;
     --popover-foreground: oklch(0.145 0 0);
     --primary: oklch(0.205 0 0);
     --primary-foreground: oklch(0.985 0 0);

@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "organization": "Culper",
+  "description": "System legal opinion workflows for crypto and agentic apps built on trusted infrastructure.",
+  "workflows": [
+    {
+      "id": "culper-recon-stack-audit",
+      "name": "Reconnaissance: Stack & Custody Verification",
+      "type": "assistant",
+      "practice": "Crypto & Agentic Regulatory",
+      "stage": "Reconnaissance",
+      "prompt": "Verify the client's briefing against their provided architecture notes, SDK versions, and funds flow. Confirm whether user funds are strictly non-custodial, identify all third-party wallet/trading/on-ramp providers, map each to Culper's pre-reviewed module registry (W-4 Privy, W-7 Turnkey, T-2 0x, R-1 MoonPay, R-3 Stripe, A-1 PayBox), and flag any custom custody or routing deviations for Ring attaché review."
+    },
+    {
+      "id": "culper-tier1-spot-opinion",
+      "name": "Tier I: Non-Custodial Spot Trading Opinion",
+      "type": "assistant",
+      "practice": "Crypto Regulatory",
+      "stage": "Dossier",
+      "prompt": "Draft a structured starter legal opinion memo for a Tier I non-custodial spot trading application. Incorporate findings from Reconnaissance, cite applicable pre-reviewed provider modules, analyze money transmission / broker-dealer / VASP triggers, and output a partner-ready executive summary for on-ramp onboarding (MoonPay, Stripe, Transak)."
+    },
+    {
+      "id": "culper-tier2-perps-opinion",
+      "name": "Tier II: Perps & Derivatives Clearance Memo",
+      "type": "assistant",
+      "practice": "Derivatives & Crypto",
+      "stage": "Dossier",
+      "prompt": "Draft a Tier II legal opinion memo for a perpetuals / derivatives frontend. Analyze CFTC/CEA, MiCA, FCA, and key APAC retail derivative restrictions, identify mandatory geofence exclusions, and list open questions requiring local Ring attaché sign-off."
+    },
+    {
+      "id": "culper-tier3-prediction-opinion",
+      "name": "Tier III: Prediction Markets Clearance Memo",
+      "type": "assistant",
+      "practice": "Event Contracts & Gaming",
+      "stage": "Dossier",
+      "prompt": "Draft a Tier III legal opinion memo for a prediction markets interface. Evaluate event-contract classification, CFTC designated contract market boundaries, state gambling/gaming risk, and produce a strict country & US-state blocklist."
+    },
+    {
+      "id": "culper-geofence-country-matrix",
+      "name": "Clearance: Country Matrix & Geofence Blocklist",
+      "type": "tabular-review",
+      "practice": "Global Regulatory",
+      "stage": "Clearance",
+      "columns": [
+        "Jurisdiction",
+        "Tier Eligibility",
+        "Status (Clear / Restricted / Blocked)",
+        "Primary Regulatory Basis",
+        "Required Geofence Action",
+        "Ring Attaché Sign-Off Required"
+      ]
+    }
+  ]
+}
