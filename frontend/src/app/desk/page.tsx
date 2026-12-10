@@ -158,17 +158,22 @@ export default function CulperDeskPage() {
                         </span>
                     </div>
 
-                    <div className="flex items-center gap-3">
-                        <Link
-                            href="/clearance"
-                            className="text-sm px-3.5 py-1.5 rounded-lg border transition-colors hover:bg-black/5"
-                            style={{
-                                borderColor: "rgba(31, 27, 22, 0.15)",
-                                color: "#1f1b16",
-                            }}
-                        >
-                            ← Clearance Desk
+                    <nav className="hidden md:flex items-center gap-6 text-sm" style={{ color: "#5e554a" }}>
+                        <Link href="/clearance" className="hover:text-[#1f1b16] transition-colors">
+                            Clearance Pipeline
                         </Link>
+                        <Link href="/desk" className="font-medium text-[#1f1b16]">
+                            Assistant
+                        </Link>
+                        <Link href="/matters" className="hover:text-[#1f1b16] transition-colors">
+                            Projects
+                        </Link>
+                        <Link href="/matrix" className="hover:text-[#1f1b16] transition-colors">
+                            Tabular Reviews
+                        </Link>
+                    </nav>
+
+                    <div className="flex items-center gap-3">
                         <a
                             href="https://culper-legal.vercel.app"
                             target="_blank"

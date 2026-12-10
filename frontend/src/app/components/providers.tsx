@@ -17,7 +17,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
     const isStandaloneHub =
         pathname === "/" ||
         pathname?.startsWith("/clearance") ||
-        pathname?.startsWith("/desk");
+        pathname?.startsWith("/desk") ||
+        pathname?.startsWith("/matters") ||
+        pathname?.startsWith("/matrix");
 
     if (isStandaloneHub) {
         return (

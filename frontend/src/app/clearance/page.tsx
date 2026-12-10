@@ -139,10 +139,10 @@ export default function CulperClearanceHubPage() {
                     <Link href="/desk" className="hover:text-[#1f1b16] transition-colors">
                         Assistant
                     </Link>
-                    <Link href="/projects" className="hover:text-[#1f1b16] transition-colors">
+                    <Link href="/matters" className="hover:text-[#1f1b16] transition-colors">
                         Projects
                     </Link>
-                    <Link href="/tabular-reviews" className="hover:text-[#1f1b16] transition-colors">
+                    <Link href="/matrix" className="hover:text-[#1f1b16] transition-colors">
                         Tabular Reviews
                     </Link>
                     <Link href="/desk" className="hover:text-[#1f1b16] transition-colors">
