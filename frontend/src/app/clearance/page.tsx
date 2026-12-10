@@ -136,16 +136,16 @@ export default function CulperClearanceHubPage() {
                     <Link href="/clearance" className="font-medium text-[#1f1b16]">
                         Clearance Pipeline
                     </Link>
-                    <Link href="/desk" className="hover:text-[#1f1b16] transition-colors">
+                    <Link href="/assistant" className="hover:text-[#1f1b16] transition-colors">
                         Assistant
                     </Link>
-                    <Link href="/matters" className="hover:text-[#1f1b16] transition-colors">
+                    <Link href="/projects" className="hover:text-[#1f1b16] transition-colors">
                         Projects
                     </Link>
-                    <Link href="/matrix" className="hover:text-[#1f1b16] transition-colors">
+                    <Link href="/tabular-reviews" className="hover:text-[#1f1b16] transition-colors">
                         Tabular Reviews
                     </Link>
-                    <Link href="/desk" className="hover:text-[#1f1b16] transition-colors">
+                    <Link href="/workflows" className="hover:text-[#1f1b16] transition-colors">
                         Workflows
                     </Link>
                 </nav>
@@ -166,7 +166,7 @@ export default function CulperClearanceHubPage() {
                     </div>
                     <div className="flex items-center gap-3">
                         <Link
-                            href="/desk"
+                            href="/assistant"
                             className="px-4 py-2 rounded-lg text-sm font-medium border transition-colors"
                             style={{
                                 borderColor: "rgba(31,27,22,0.14)",
@@ -177,7 +177,7 @@ export default function CulperClearanceHubPage() {
                             Open Legal Assistant
                         </Link>
                         <Link
-                            href="/desk"
+                            href="/workflows"
                             className="px-4 py-2 rounded-lg text-sm font-medium text-white transition-colors"
                             style={{ backgroundColor: "#1f1b16" }}
                         >
@@ -378,7 +378,7 @@ export default function CulperClearanceHubPage() {
                                     </button>
                                 )}
                                 <Link
-                                    href="/desk"
+                                    href="/assistant"
                                     className="px-4 py-2 rounded-lg text-sm font-medium border"
                                     style={{ borderColor: "rgba(31,27,22,0.15)" }}
                                 >
