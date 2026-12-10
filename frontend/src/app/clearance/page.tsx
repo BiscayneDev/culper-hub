@@ -118,16 +118,17 @@ export default function CulperClearanceHubPage() {
                 style={{ borderColor: "rgba(31,27,22,0.1)", backgroundColor: "#fdfbf7" }}
             >
                 <div className="flex items-center gap-3">
-                    <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
-                        <rect width="40" height="40" rx="8" fill="#161513" />
-                        <path d="M20,6 L24,20 L34,34 L6,34 L16,20Z" fill="#efe9de" />
-                    </svg>
-                    <span className="text-lg font-medium tracking-tight">Culper</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src="/brand/culper-legal-horizontal-black.png"
+                        alt="Culper Legal"
+                        className="h-7 w-auto block"
+                    />
                     <span
                         className="text-xs px-2 py-0.5 rounded-md font-medium"
                         style={{ backgroundColor: "#efe9df", color: "#5e554a" }}
                     >
-                        Operational Hub · MikeOSS Harness
+                        Operational Hub
                     </span>
                 </div>
 

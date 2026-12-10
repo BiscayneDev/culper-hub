@@ -11,10 +11,11 @@ export const metadata: Metadata = {
         "AI-native legal opinions platform for crypto and agentic apps built on trusted infrastructure.",
     icons: {
         icon: [
-            { url: "/icon.svg", type: "image/svg+xml" },
-            { url: "/favicon.ico" },
+            { url: "/brand/culper-quill-black.png", type: "image/png", media: "(prefers-color-scheme: light)" },
+            { url: "/brand/culper-quill-white.png", type: "image/png", media: "(prefers-color-scheme: dark)" },
+            { url: "/brand/culper-quill-black.png", type: "image/png" },
         ],
-        apple: "/apple-touch-icon.png",
+        apple: "/brand/culper-quill-black.png",
     },
     openGraph: {
         type: "website",
