@@ -14,7 +14,10 @@ import { AppToasts } from "@/app/components/ui/toast";
 export function Providers({ children }: { children: React.ReactNode }) {
     useInputModality();
     const pathname = usePathname();
-    const isStandaloneHub = pathname === "/" || pathname?.startsWith("/clearance");
+    const isStandaloneHub =
+        pathname === "/" ||
+        pathname?.startsWith("/clearance") ||
+        pathname?.startsWith("/desk");
 
     if (isStandaloneHub) {
         return (
