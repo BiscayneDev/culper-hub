@@ -136,6 +136,9 @@ export default function CulperClearanceHubPage() {
                     <Link href="/clearance" className="font-medium text-[#1f1b16]">
                         Clearance Pipeline
                     </Link>
+                    <Link href="/recon" className="hover:text-[#1f1b16] transition-colors">
+                        GitHub Recon
+                    </Link>
                     <Link href="/assistant" className="hover:text-[#1f1b16] transition-colors">
                         Assistant
                     </Link>
@@ -165,6 +168,17 @@ export default function CulperClearanceHubPage() {
                         </h1>
                     </div>
                     <div className="flex items-center gap-3">
+                        <Link
+                            href="/recon"
+                            className="px-4 py-2 rounded-lg text-sm font-medium border transition-colors"
+                            style={{
+                                borderColor: "rgba(31,27,22,0.14)",
+                                backgroundColor: "#fdfbf7",
+                                color: "#1f1b16",
+                            }}
+                        >
+                            Analyze GitHub Repo
+                        </Link>
                         <Link
                             href="/assistant"
                             className="px-4 py-2 rounded-lg text-sm font-medium border transition-colors"
