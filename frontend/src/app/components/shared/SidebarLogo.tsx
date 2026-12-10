@@ -21,7 +21,27 @@ export function SidebarLogo({
     size?: number;
 }) {
     const logo = useOrganizationLogo(organization);
-    if (logo === null) return <MikeIcon size={size} />;
+    if (logo === null) {
+        const quillSize = Math.max(size, 22);
+        return (
+            <span className="inline-flex items-center justify-center shrink-0">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src="/brand/culper-quill-black.png"
+                    alt="Culper"
+                    style={{ height: quillSize, width: "auto" }}
+                    className="block dark:hidden"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                    src="/brand/culper-quill-white.png"
+                    alt="Culper"
+                    style={{ height: quillSize, width: "auto" }}
+                    className="hidden dark:block"
+                />
+            </span>
+        );
+    }
     const box = { width: size, height: size };
     if (logo === undefined)
         return (

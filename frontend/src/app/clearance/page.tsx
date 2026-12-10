@@ -122,7 +122,7 @@ export default function CulperClearanceHubPage() {
                     <img
                         src="/brand/culper-legal-horizontal-black.png"
                         alt="Culper Legal"
-                        className="h-7 w-auto block"
+                        className="h-11 w-auto block"
                     />
                     <span
                         className="text-xs px-2 py-0.5 rounded-md font-medium"
@@ -155,8 +155,10 @@ export default function CulperClearanceHubPage() {
                 {/* Executive Header */}
                 <div className="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <p className="text-xs uppercase tracking-wider mb-1" style={{ color: "#6f6657" }}>
-                            Active Clearance Desk
+                        <p className="inline-flex items-center gap-2 text-xs uppercase tracking-wider mb-1.5" style={{ color: "#6f6657" }}>
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src="/brand/culper-quill-black.png" alt="" className="h-4 w-auto block" />
+                            <span>Active Clearance Desk</span>
                         </p>
                         <h1 className="text-4xl font-normal tracking-tight font-serif">
                             Cleared for the frontier
@@ -197,8 +199,10 @@ export default function CulperClearanceHubPage() {
                                     borderColor: "rgba(31,27,22,0.1)",
                                 }}
                             >
-                                <div className="text-xs mb-2" style={{ color: "#6f6657" }}>
-                                    Step {i + 1} · {stage}
+                                <div className="flex items-center justify-between text-xs mb-2" style={{ color: "#6f6657" }}>
+                                    <span>Step {i + 1} · {stage}</span>
+                                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                                    <img src="/brand/culper-quill-black.png" alt="" className="h-4 w-auto block opacity-75" />
                                 </div>
                                 <div className="text-3xl font-normal font-serif">{count}</div>
                                 <div className="text-xs mt-1" style={{ color: "#5e554a" }}>
@@ -226,7 +230,11 @@ export default function CulperClearanceHubPage() {
                                 borderColor: "rgba(31,27,22,0.1)",
                             }}
                         >
-                            <span className="text-sm font-medium">Client Dossiers</span>
+                            <span className="inline-flex items-center gap-2 text-sm font-medium">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src="/brand/culper-quill-black.png" alt="" className="h-4 w-auto block opacity-80" />
+                                <span>Client Dossiers</span>
+                            </span>
                             <span className="text-xs" style={{ color: "#6f6657" }}>
                                 Findings &amp; hashes only · Zero source retention
                             </span>
@@ -296,7 +304,11 @@ export default function CulperClearanceHubPage() {
                                 borderColor: "rgba(31,27,22,0.1)",
                             }}
                         >
-                            <span className="text-sm font-medium">{selected.codename}</span>
+                            <span className="inline-flex items-center gap-2 text-sm font-medium">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src="/brand/culper-quill-black.png" alt="" className="h-4 w-auto block opacity-80" />
+                                <span>{selected.codename}</span>
+                            </span>
                             <span className="text-xs font-mono" style={{ color: "#6f6657" }}>
                                 {selected.id}
                             </span>
@@ -392,7 +404,11 @@ export default function CulperClearanceHubPage() {
                             borderColor: "rgba(31,27,22,0.1)",
                         }}
                     >
-                        <span className="text-sm font-medium">Pre-Reviewed Infrastructure Modules</span>
+                        <span className="inline-flex items-center gap-2 text-sm font-medium">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src="/brand/culper-quill-black.png" alt="" className="h-4 w-auto block opacity-80" />
+                            <span>Pre-Reviewed Infrastructure Modules</span>
+                        </span>
                         <span className="text-xs" style={{ color: "#6f6657" }}>
                             Reusable legal analysis blocks for faster opinions
                         </span>
@@ -416,6 +432,32 @@ export default function CulperClearanceHubPage() {
                         ))}
                     </div>
                 </section>
+
+                {/* Frontier Editorial Plate */}
+                <figure
+                    className="rounded-2xl border p-2"
+                    style={{
+                        backgroundColor: "#fdfbf7",
+                        borderColor: "rgba(31,27,22,0.1)",
+                    }}
+                >
+                    <div className="overflow-hidden rounded-xl" style={{ aspectRatio: "21 / 7", backgroundColor: "#cdd6e6" }}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src="/brand/plate-prairie.png"
+                            alt="Montana prairie and mountain range"
+                            className="w-full h-full object-cover block"
+                            style={{ objectPosition: "50% 60%" }}
+                        />
+                    </div>
+                    <figcaption className="flex items-center justify-between gap-4 px-2 pt-3 pb-1">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/brand/culper-quill-black.png" alt="Culper" className="h-6 w-auto block" />
+                        <span className="text-xs" style={{ color: "#5e554a" }}>
+                            Open ground ahead · Culper Operational Hub
+                        </span>
+                    </figcaption>
+                </figure>
             </main>
         </div>
     );

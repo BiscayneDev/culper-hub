@@ -18,13 +18,13 @@ export function SiteLogo({
 }: SiteLogoProps) {
     const landingHref =
         process.env.NODE_ENV === "production"
-            ? "https://culper-site.vercel.app"
+            ? "https://culper-legal.vercel.app"
             : "/clearance";
     const logoHeights = {
-        sm: 22,
-        md: 26,
-        lg: 34,
-        xl: 46,
+        sm: 28,
+        md: 36,
+        lg: 46,
+        xl: 58,
     };
 
     const logo = (
