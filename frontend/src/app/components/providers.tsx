@@ -20,7 +20,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
         pathname?.startsWith("/recon") ||
         pathname?.startsWith("/desk") ||
         pathname?.startsWith("/matters") ||
-        pathname?.startsWith("/matrix");
+        pathname?.startsWith("/matrix") ||
+        pathname?.startsWith("/opinions");
 
     if (isStandaloneHub) {
         return (

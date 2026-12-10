@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { loadCases, nextCaseNumber, upsertCase, type CulperCase } from "@/app/lib/culperCases";
 
 interface DetectedComponent {
     id: string;
@@ -86,6 +87,30 @@ export default function CulperReconPage() {
                 throw new Error(data.error || "Reconnaissance failed.");
             }
             setResult(data as ReconResult);
+            // Ring workflow: persist this analysis as a case in the Opinion Chamber.
+            const r = data as ReconResult;
+            const repoName = /([^/]+)$/.exec(r.attestation.repo)?.[1] ?? r.attestation.repo;
+            const existing = loadCases();
+            const caseId = nextCaseNumber(existing);
+            upsertCase({
+                id: caseId,
+                codename: repoName.replace(/[-_]/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase()),
+                clientCompany: repoName.replace(/[-_]/g, " ").replace(/\b\w/g, (ch) => ch.toUpperCase()),
+                tier: r.recommendedTier,
+                stage: "Intake",
+                assignedTo: "",
+                repoHash: `${r.attestation.commitSha.slice(0, 8)} · ${r.attestation.sha256.slice(0, 8)}`,
+                attestationSha256: r.attestation.sha256,
+                repo: r.attestation.repo,
+                findings: r.components
+                    .filter((c) => c.status === "verified" || c.status === "needs_review")
+                    .map((c) => `${c.name} — ${c.summary}`),
+                escalations: r.escalations.map((e) => e.title),
+                starterMemo: r.starterMemo,
+                custodyVerdict: r.custodyVerdict,
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+            } satisfies CulperCase);
         } catch (err) {
             setError(err instanceof Error ? err.message : "Reconnaissance failed.");
         } finally {
@@ -605,6 +630,16 @@ export default function CulperReconPage() {
                                             >
                                                 {copied ? "Copied" : "Copy Memo"}
                                             </button>
+                                            <Link
+                                                href="/opinions"
+                                                className="text-xs px-2.5 py-1 rounded border cursor-pointer"
+                                                style={{
+                                                    backgroundColor: "#fdfbf7",
+                                                    borderColor: "rgba(31,27,22,0.15)",
+                                                }}
+                                            >
+                                                Open in Opinion Chamber →
+                                            </Link>
                                             <button
                                                 type="button"
                                                 onClick={downloadAttestation}

@@ -171,6 +171,9 @@ export default function CulperDeskPage() {
                         <Link href="/matrix" className="hover:text-[#1f1b16] transition-colors">
                             Tabular Reviews
                         </Link>
+                        <Link href="/opinions" className="hover:text-[#1f1b16] transition-colors">
+                            Opinions
+                        </Link>
                     </nav>
 
                     <div className="flex items-center gap-3">

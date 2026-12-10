@@ -128,6 +128,9 @@ export default function CulperTabularReviewsPage() {
                         <Link href="/matrix" className="font-medium text-[#1f1b16]">
                             Tabular Reviews
                         </Link>
+                        <Link href="/opinions" className="hover:text-[#1f1b16] transition-colors">
+                            Opinions
+                        </Link>
                     </nav>
 
                     <a

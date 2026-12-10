@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { loadCases, type CulperCase } from "@/app/lib/culperCases";
 
 interface MatterProject {
     id: string;
@@ -78,7 +79,28 @@ const INITIAL_PROJECTS: MatterProject[] = [
 
 export default function CulperProjectsPage() {
     const [tierFilter, setTierFilter] = useState<string>("All");
-    const [projects] = useState<MatterProject[]>(INITIAL_PROJECTS);
+    const [projects, setProjects] = useState<MatterProject[]>(INITIAL_PROJECTS);
+
+    // Real cases from Recon intake take precedence over the illustrative set.
+    useEffect(() => {
+        const real = loadCases();
+        if (real.length > 0) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time localStorage hydration
+            setProjects(
+                real.map((c: CulperCase) => ({
+                    id: c.id,
+                    codename: c.codename,
+                    tier: (c.tier.includes("Tier") ? c.tier.split(" —")[0] : "Next") as MatterProject["tier"],
+                    stage: c.stage as MatterProject["stage"],
+                    partner: c.clientCompany || c.repo,
+                    attache: c.assignedTo || "Pending Assignment",
+                    repoHash: c.repoHash,
+                    findings: c.findings.slice(0, 4),
+                    updatedAt: "Just now",
+                }))
+            );
+        }
+    }, []);
 
     const visible =
         tierFilter === "All"
@@ -130,6 +152,9 @@ export default function CulperProjectsPage() {
                         </Link>
                         <Link href="/matrix" className="hover:text-[#1f1b16] transition-colors">
                             Tabular Reviews
+                        </Link>
+                        <Link href="/opinions" className="hover:text-[#1f1b16] transition-colors">
+                            Opinions
                         </Link>
                     </nav>
 
