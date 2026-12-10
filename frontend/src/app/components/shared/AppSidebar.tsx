@@ -78,6 +78,8 @@ import {
 const WORKSPACE_HOME = "/assistant";
 
 const NAV_ITEMS = [
+    { href: "/clearance", label: "Clearance Desk", icon: PlaybookSkeuoIcon },
+    { href: "/recon", label: "GitHub Recon", icon: IdeSkeuoIcon },
     { href: "/assistant", label: "Assistant", icon: ChatSkeuoIcon },
     { href: "/ide", label: "IDE", icon: IdeSkeuoIcon },
     { href: "/projects", label: "Projects", icon: FolderSkeuoIcon },
