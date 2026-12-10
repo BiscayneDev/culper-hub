@@ -260,7 +260,7 @@ export function AppSidebar({ isOpen, onToggle }: AppSidebarProps) {
             workspaceId !== PERSONAL_WORKSPACE &&
             organizations === null
           ? null
-          : "Mike";
+          : "Culper";
     // The logo is where the workspace is switched; with no organization to
     // switch to, it is only the way home.
     const canSwitchWorkspace =

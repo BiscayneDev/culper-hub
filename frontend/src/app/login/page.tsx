@@ -262,16 +262,34 @@ export default function LoginPage() {
           : undefined;
 
     return (
-        <div className="relative flex min-h-dvh items-center justify-center bg-gray-50/80 px-6 py-10">
-            <div className="absolute top-4 md:top-8 left-1/2 -translate-x-1/2">
+        <div
+            className="relative flex min-h-dvh items-center justify-center px-6 py-10"
+            style={{ backgroundColor: "#f7f4ee", color: "#1f1b16" }}
+        >
+            <div className="absolute top-6 md:top-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
                 <SiteLogo size="lg" asLink />
+                <span
+                    className="text-xs tracking-wide uppercase"
+                    style={{ color: "#6f6657" }}
+                >
+                    Operational Hub · The Ring
+                </span>
             </div>
             <div className="w-full max-w-md">
                 {/* Login Form */}
-                <div className={cn(authGlassCardUIClassName, "mb-4")}>
-                    <h2 className="mb-6 text-left text-2xl font-medium font-serif text-gray-950">
-                        {guest ? "Your workspace on this Mac" : "Log In"}
+                <div
+                    className={cn(authGlassCardUIClassName, "mb-4")}
+                    style={{
+                        backgroundColor: "#fdfbf7",
+                        borderColor: "rgba(31,27,22,0.12)",
+                    }}
+                >
+                    <h2 className="mb-1 text-left text-2xl font-normal font-serif text-[#1f1b16]">
+                        {guest ? "Your workspace on this Mac" : "Sign in to Culper"}
                     </h2>
+                    <p className="mb-6 text-sm" style={{ color: "#6f6657" }}>
+                        Clearance Desk &amp; Ring Attaché Workspace
+                    </p>
                     {guest && (
                         <div className="mb-6 space-y-3">
                             <p className="text-sm text-muted-foreground">

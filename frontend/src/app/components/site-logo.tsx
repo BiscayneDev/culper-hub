@@ -18,8 +18,8 @@ export function SiteLogo({
 }: SiteLogoProps) {
     const landingHref =
         process.env.NODE_ENV === "production"
-            ? "https://mikeoss.com"
-            : "http://localhost:3000";
+            ? "https://culper-site.vercel.app"
+            : "/clearance";
     const sizeClasses = {
         sm: "text-xl",
         md: "text-2xl",
@@ -29,23 +29,31 @@ export function SiteLogo({
 
     const iconSizes = {
         sm: 20,
-        md: 22,
-        lg: 30,
+        md: 24,
+        lg: 32,
         xl: 48,
     };
 
     const logo = (
         <h1
-            className={`flex items-center gap-1.5 ${sizeClasses[size]} font-light font-serif ${
+            className={`flex items-center gap-2.5 ${sizeClasses[size]} font-normal font-serif tracking-tight text-[#1f1b16] ${
                 animate ? "sidebar-fade-in" : ""
             } ${className}`}
         >
             <span
                 className={`inline-flex shrink-0 items-center leading-none ${iconClassName}`}
             >
-                <MikeIcon size={iconSizes[size]} />
+                <svg
+                    width={iconSizes[size]}
+                    height={iconSizes[size]}
+                    viewBox="0 0 40 40"
+                    aria-hidden="true"
+                >
+                    <rect width="40" height="40" rx="8" fill="#161513" />
+                    <path d="M20,6 L24,20 L34,34 L6,34 L16,20Z" fill="#efe9de" />
+                </svg>
             </span>
-            <span>Mike</span>
+            <span>Culper</span>
         </h1>
     );
 
